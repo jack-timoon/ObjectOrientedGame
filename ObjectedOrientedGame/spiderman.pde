@@ -1,8 +1,11 @@
-class player1 {
+// this section handles player 1 (spider-man)
 
+class player1 {
+  PVector p1location;
+  PVector p1velocity;
   player1() {
-    PVector p1location;
-    PVector p1velocity;
+    p1location = new PVector(400, 600);
+    p1velocity = new PVector(0, 0);
   }
 
   void update() {
@@ -16,12 +19,12 @@ class player1 {
   void movement() {
     if (keyPressed) {
       if (key == CODED) {
-        if (keyCode == 'RIGHT') {
+        if (keyCode == RIGHT) {
           p1velocity.x = p1velocity.x + 1;
         }
-      } else {
-        p1velocity.X = 0;
       }
+    } else {
+      p1velocity.x = 0;
     }
   }
 }

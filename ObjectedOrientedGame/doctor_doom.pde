@@ -1,8 +1,11 @@
-class player2 {
+// this section handles player 2 (doctor doom)
 
+class player2 {
+  PVector p2location;
+  PVector p2velocity;
   player2() {
-    PVector p2location;
-    PVector p2velocity;
+    p2location = new PVector(600, 600);
+    p2velocity = new PVector(0, 0);
   }
 
   void update() {
@@ -16,12 +19,12 @@ class player2 {
   void movement() {
     if (keyPressed) {
       if (key == CODED) {
-        if (keyCode == 'LEFT') {
-          p2velocity.x = p2velocity.x + 1;
+        if (keyCode == LEFT) {
+          p2velocity.x = p2velocity.x - 1;
         }
-      } else {
-        p2velocity.X = 0;
       }
+    } else {
+      p2velocity.x = 0;
     }
   }
 }

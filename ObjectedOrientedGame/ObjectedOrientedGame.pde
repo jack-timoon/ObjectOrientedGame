@@ -3,6 +3,9 @@
 // all assets sourced from Marvel VS. Capcom 2: New Age of Heroes (Dreamcast), M.U.G.E.N., & Capcom VS. SNK Millennium Fight 2000
 // made using script libraries provided from www.lagers.org.uk (sprites)
 
+
+
+int floor = 941;
 float pldistance;
 int hpvalue;
 //int P1SCORE;
@@ -20,13 +23,15 @@ Player2 = new player2();
 
 void draw() {
    background(255);
-   strokeWeight(3);
+   strokeWeight(2);
    rectMode(CORNERS);
-   rect(0,933,1280,1024);
+   rect(0,941,1280,1024);
    
    Player1.update();
    Player1.display();
+   Player1.gravity();
    Player1.movement();
+  
    
    Player2.update();
    Player2.display();

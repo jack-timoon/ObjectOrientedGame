@@ -1,4 +1,13 @@
 // this section handles player 1 (spider-man)
+// WASD for movement
+// r, t, f, g for action
+// 3 for taunt
+
+boolean inAir; // checking if you're in the air or not
+boolean punching; // checking if you're punching or not
+boolean kicking; // checking if you're kicking or not
+boolean guarding; // checking if you're guarding or not
+
 
 class player1 {
   PVector p1location;
@@ -17,14 +26,41 @@ class player1 {
   }
 
   void movement() {
+    (p1velocity).limit(2);
+    println(p1velocity.y);
     if (keyPressed) {
-      if (key == CODED) {
-        if (keyCode == RIGHT) {
-          p1velocity.x = p1velocity.x + 1;
-        }
-      }
-    } else {
+      if (key == 'w' || key == 'W') { 
+        // moving up
+        p1velocity.y = -4;  
+    } if (key == 'a' || key == 'A') {
+        // moving left
+        p1velocity.x = -1;
+          }
+      if (key =='d' || key == 'D') {
+        // going right
+        p1velocity.x = +1;  
+        }     
+    } else { // stopping movement when nothing pressed
       p1velocity.x = 0;
-    }
+      p1velocity.y = 0;
+     }
+  }
+  
+     void gravity() {
+  constrain(p1location.y, 0, floor);
+  if (p1location.y < floor){
+    p1velocity.y = p1velocity.y + 0.5;
+  }
+  if (p1location.y > floor) {
+    p1location.y = floor;
   }
 }
+
+}
+
+
+
+
+
+  
+    

@@ -29,9 +29,9 @@ void draw() {
    
    Player1.update();
    Player1.display();
-   Player1.gravity();
+   
    Player1.movement();
-  
+  Player1.gravity();
    
    Player2.update();
    Player2.display();

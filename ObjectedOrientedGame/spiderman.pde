@@ -3,11 +3,13 @@
 // r, t, f, g for action
 // 3 for taunt
 
-boolean inAir; // checking if you're in the air or not
-boolean punching; // checking if you're punching or not
-boolean kicking; // checking if you're kicking or not
-boolean guarding; // checking if you're guarding or not
-
+boolean P1inAir; // checking if you're in the air or not
+boolean P1punching; // checking if you're punching or not
+boolean P1kicking; // checking if you're kicking or not
+boolean P1guarding; // checking if you're guarding or not
+boolean P1right;
+boolean P1left;
+boolean P1jumped;
 
 class player1 {
   PVector p1location;

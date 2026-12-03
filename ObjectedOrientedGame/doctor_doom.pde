@@ -6,11 +6,14 @@
 
 class player2 {
   
-boolean inAir; // checking if you're in the air or not
-boolean punching; // checking if you're punching or not
-boolean kicking; // checking if you're kicking or not
-boolean guarding; // checking if you're guarding or not 
-  
+boolean P2inAir; // checking if you're in the air or not
+boolean P2punching; // checking if you're punching or not
+boolean P2kicking; // checking if you're kicking or not
+boolean P2guarding; // checking if you're guarding or not
+boolean P2right; // are you facing right? y/n
+boolean P2left; // are you facing left? y/n
+boolean P2jumped; // did the player jump?
+
   PVector p2location;
   PVector p2velocity;
   player2() {

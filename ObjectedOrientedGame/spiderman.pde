@@ -7,9 +7,9 @@ boolean P1inAir; // checking if you're in the air or not
 boolean P1punching; // checking if you're punching or not
 boolean P1kicking; // checking if you're kicking or not
 boolean P1guarding; // checking if you're guarding or not
-boolean P1right;
-boolean P1left;
-boolean P1jumped;
+boolean P1right; // are you facing right? y/n
+boolean P1left; // are you facing left? y/n
+boolean P1jumped; // did the player jump?
 
 class player1 {
   PVector p1location;

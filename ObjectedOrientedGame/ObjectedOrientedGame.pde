@@ -1,7 +1,8 @@
 // code made by jack t. 2026 for GAME12805, taught by prof. kit barry at sheridan college trafalgar campus
 // all relevant assets were gathered from The Spriter's Resource and its affiliate sites. Music was gathered from SoundCloud and edited manually
 // all assets sourced from Marvel VS. Capcom 2: New Age of Heroes (Dreamcast), M.U.G.E.N., & Capcom VS. SNK Millennium Fight 2000
-// made using script libraries provided from www.lagers.org.uk (sprites)
+// made using script libraries provided from www.lagers.org.uk (sprites) and the processing foundation (sound)
+
 
 
 
@@ -19,6 +20,9 @@ void setup() {
   size(1280,1024);
 Player1 = new player1();
 Player2 = new player2();
+bgm = new SoundFile(this, "Needle.mp3.mp3");
+bgm.play();
+bgm.loop();
 }
 
 void draw() {

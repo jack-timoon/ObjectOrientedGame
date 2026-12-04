@@ -3,13 +3,30 @@
 // r, t, f, g for action
 // 3 for taunt
 
+// input actions
+boolean P1light; //  if you're doing a light attack or not
+boolean P1heavy; //  if you're doing a heavy attack
+boolean P1special; //  if you're doing a special or not
+boolean P1specialCooldown; // is the special on cooldown? 
+boolean P1guarding; // checking if you're guarding or not; if true, don't take damage from specific hits in specific states
+boolean P1taunting; // is the player taunting? if true 
+boolean P1tauntSuccess; // if the player taunted successfully, they gain a damage buff for a bit
+
+// movement states
 boolean P1inAir; // checking if you're in the air or not
-boolean P1punching; // checking if you're punching or not
-boolean P1kicking; // checking if you're kicking or not
-boolean P1guarding; // checking if you're guarding or not
 boolean P1right; // are you facing right? y/n
 boolean P1left; // are you facing left? y/n
-boolean P1jumped; // did the player jump?
+boolean P1aimingUp; // is the player aiming up? y/n
+boolean P1crouching; // are you pressing down? y/n
+boolean P1jumped; // did the player jump? y/n
+
+// round function states
+boolean P1hurt; // is the player getting hit? if true, and not guarding, lose health
+boolean P1hitting; // is the player beating someone's ass right now? y/n
+boolean P1knocked; // did the player just get slumped? y/n
+boolean P1winstate; // is the player the winner? y/n
+
+
 
 class player1 {
   PVector p1location;
@@ -32,13 +49,14 @@ class player1 {
     println(p1velocity.y);
     if (keyPressed) {
       if (key == 'w' || key == 'W') { 
-        // moving up
-        p1velocity.y = -4;  
-    } if (key == 'a' || key == 'A') {
+        // facing up
+        p1velocity.y = -2;  
+        
+    } else if (key == 'a' || key == 'A') {
         // moving left
         p1velocity.x = -1;
           }
-      if (key =='d' || key == 'D') {
+      else if (key =='d' || key == 'D') {
         // going right
         p1velocity.x = +1;  
         }     
@@ -48,6 +66,7 @@ class player1 {
      }
   }
   
+
      void gravity() {
   constrain(p1location.y, 0, floor);
   if (p1location.y < floor){
@@ -57,11 +76,30 @@ class player1 {
     p1location.y = floor;
   }
 }
-
 }
 
 
-
+//  void movement() {
+//    (p1velocity).limit(2);
+//    println(p1velocity.y);
+//    if (keyPressed) {
+//      if (key == 'w' || key == 'W') { 
+//        // moving up
+//        p1velocity.y = -4;  
+//    } if (key == 'a' || key == 'A') {
+//        // moving left
+//        p1velocity.x = -1;
+//          }
+//      if (key =='d' || key == 'D') {
+//        // going right
+//        p1velocity.x = +1;  
+//        }     
+//    } else { // stopping movement when nothing pressed
+//      p1velocity.x = 0;
+//      p1velocity.y = 0;
+//     }
+//  }
+//}
 
 
   

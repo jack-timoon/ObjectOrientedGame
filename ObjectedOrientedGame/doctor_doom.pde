@@ -2,17 +2,29 @@
 // arrow keys for movement
 // p ,  [ ,  ; , ' for actions
 
-
-
 class player2 {
   
+// input actions
+boolean P2light; //  if you're doing a light attack or not
+boolean P2heavy; //  if you're doing a heavy attack
+boolean P2special; //  if you're doing a special or not
+boolean P2specialCooldown; // is the special on cooldown? 
+boolean P2guarding; // checking if you're guarding or not; if true, don't take damage from specific hits in specific states
+boolean P2taunting; // is the player taunting? if true 
+boolean P2tauntSuccess; // if the player taunted successfully, they gain a damage buff for a bit
+
+// movement states
 boolean P2inAir; // checking if you're in the air or not
-boolean P2punching; // checking if you're punching or not
-boolean P2kicking; // checking if you're kicking or not
-boolean P2guarding; // checking if you're guarding or not
 boolean P2right; // are you facing right? y/n
 boolean P2left; // are you facing left? y/n
-boolean P2jumped; // did the player jump?
+boolean P2crouching; // are you pressing down? y/n
+boolean P2jumped; // did the player jump? y/n
+
+// round function states
+boolean P2hurt; // is the player getting hit? if true, and not guarding, lose health
+boolean P2hitting; // is the player beating someone's ass right now? y/n
+boolean P2knocked; // did the player just get slumped? y/n
+boolean P2winstate; // is the player the winner? y/n
 
   PVector p2location;
   PVector p2velocity;

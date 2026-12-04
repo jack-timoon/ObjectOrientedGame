@@ -16,7 +16,7 @@ boolean P1tauntSuccess; // if the player taunted successfully, they gain a damag
 boolean P1inAir; // checking if you're in the air or not
 boolean P1right; // are you facing right? y/n
 boolean P1left; // are you facing left? y/n
-boolean P1aimingUp; // is the player aiming up? y/n
+boolean P1up; // is the player aiming up? y/n
 boolean P1crouching; // are you pressing down? y/n
 boolean P1jumped; // did the player jump? y/n
 

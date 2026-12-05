@@ -28,6 +28,7 @@ boolean P1tauntSuccess; // if the player taunted successfully, they gain a damag
 boolean P1idle = true; // is P1 receiving any input at all?
 
 // movement states
+int P1direction = 1; // sprite facing which 
 boolean P1inAir; // checking if you're in the air or not
 boolean P1right; // are you facing right? y/n
 boolean P1left; // are you facing left? y/n
@@ -52,6 +53,7 @@ class player1 {
   }
 
   void update() {
+    println("your direction is: " +P1direction);
     p1location.add(p1velocity);
   }
 
@@ -63,10 +65,11 @@ class player1 {
    
    
     //println("the idle animation is at frame " + frameState);
-    
+    pushMatrix();
+    scale(P1direction,1);
     imageMode(CENTER);
-    image(SMidle[frameState], p1location.x, p1location.y, 200,200);
-    
+    image(SMidle[frameState], (p1location.x * P1direction), p1location.y, 200,200);
+    popMatrix();
     
     println("the idle animation frame delay is at " + (p1frameDelay));
     
@@ -82,7 +85,7 @@ class player1 {
     if (P1left == true && P1idle == false) { // walk left
     println("the animation is at " + (frameState));
     imageMode(CENTER);
-    image(SMwalk[frameState], p1location.x, p1location.y, 200,200);
+    image(SMwalk[frameState], (p1location.x * P1direction), p1location.y, 200,200);
     
     if (p1frameDelay > 4){
       frameState = frameState + 1;
@@ -91,8 +94,24 @@ class player1 {
     if(frameState >= 11) {
       frameState = 0;
     }
-    }
     
+    }
+     if (P1right == true && P1idle == false) { // walk right
+    println("the animation is at " + (frameState));
+    pushMatrix();
+    scale(-1,1);
+    imageMode(CENTER);
+    image(SMwalk[frameState], (p1location.x * P1direction), p1location.y, 200,200);
+    popMatrix();
+    
+    if (p1frameDelay > 4){
+      frameState = frameState + 1;
+      p1frameDelay = 0;
+    }
+    if(frameState >= 11) {
+      frameState = 0;
+    }
+     }
       
   }
   
@@ -156,6 +175,7 @@ class player1 {
 //     }
 //  }
 //}
+
 
 
   

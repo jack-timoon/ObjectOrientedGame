@@ -41,7 +41,7 @@ bgm.loop();
 }
 
 void draw() {
-  background(255);
+  background(0);
    strokeWeight(2);
    rectMode(CORNERS);
    rect(0,941,1280,1024);
@@ -50,6 +50,7 @@ void draw() {
    println("P1idle is" +P1idle);
   println("P1up is" + P1up);
   println("P1left is" + P1left); 
+  println("P1right is" + P1right); 
    bgRenderCycle();
 
   

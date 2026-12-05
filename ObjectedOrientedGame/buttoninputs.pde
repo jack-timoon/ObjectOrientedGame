@@ -58,13 +58,17 @@ void keyPressed() {
   }
   if (key == 'a' || key == 'A') {
     // A = Left
+    P1direction = 1;
     P1left = true;
     P1idle = false;
+    P1right = false;
   }
   if (key == 'd' || key == 'D') {
     // D = right
+    P1direction = -1;
     P1right = true;
     P1idle = false;
+    P1left = false;
   }
   
   if (key == 's' || key == 'S') {
@@ -118,6 +122,7 @@ void keyPressed() {
   
   void keyReleased() {
     // if keys are released then stop all inputs
+    frameState = 0;
     P1idle = true;
     P1left = false;
     P1right = false;

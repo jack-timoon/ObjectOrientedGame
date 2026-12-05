@@ -1,9 +1,7 @@
 // code made by jack t. 2026 for GAME12805, taught by prof. kit barry at sheridan college trafalgar campus
 // all relevant assets were gathered from The Spriter's Resource and its affiliate sites. Music was gathered from SoundCloud and edited manually
-// all assets sourced from Marvel VS. Capcom 2: New Age of Heroes (Dreamcast), M.U.G.E.N., & Capcom VS. SNK Millennium Fight 2000
-// made using script libraries provided from www.lagers.org.uk (sprites) and the processing foundation (sound)
-
-
+// all assets sourced from Marvel VS. Capcom 2: New Age of Heroes (Dreamcast), M.U.G.E.N., Marvel VS. Capcom 3, & Capcom VS. SNK Millennium Fight 2000
+// made using script libraries provided by the processing foundation (sound)
 
 
 int floor = 941;
@@ -18,18 +16,44 @@ player2 Player2;
 
 void setup() {
   size(1280,1024);
+  frameRate(30);
+  
+  for (int i = 0; i < bg.length; i++) { // loading the background image
+    bg[i] = loadImage("frame_" + i + ".jpg");
+  }
+  
+  for (int i = 0; i < SMidle.length; i++) { // loading spiderman idle anims
+  SMidle[i] = loadImage("SMidle" +i+ ".png");
+  }
+  
+  for (int i = 0; i < SMwalk.length; i++) { // loading spiderman walk anims
+  SMwalk[i] = loadImage("spidermove" +i+ ".png");
+  }
+  
 Player1 = new player1();
 Player2 = new player2();
 bgm = new SoundFile(this, "Needle.mp3.mp3");
 bgm.play();
 bgm.loop();
+
+
+
 }
 
 void draw() {
-   background(255);
+  background(255);
    strokeWeight(2);
    rectMode(CORNERS);
    rect(0,941,1280,1024);
+  //println("the framecount is " + frameCount);
+   //println("the current frame is " + frameNo);
+   println("P1idle is" +P1idle);
+  println("P1up is" + P1up);
+  println("P1left is" + P1left); 
+   bgRenderCycle();
+
+  
+   
    
    Player1.update();
    Player1.display();

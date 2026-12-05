@@ -48,31 +48,37 @@
 
 
 void keyPressed() {
-  // spider-man inputs
+  // spider-man inputs. every input makes "idle" false for its duration
   
   // movement
   if (key == 'w' || key == 'W') {
     // if you're holding W, your direction = "up"
     P1up = true;
+    P1idle = false;
   }
   if (key == 'a' || key == 'A') {
     // A = Left
     P1left = true;
+    P1idle = false;
   }
   if (key == 'd' || key == 'D') {
     // D = right
     P1right = true;
+    P1idle = false;
   }
   
   if (key == 's' || key == 'S') {
     // S = Crouching
+    P1idle = false;
     P1crouching = true;
+    P1up = false;
   }
   
   if ((key == 'f' || key == 'F') && (P1inAir == false) && (P1jumped == false)) {
     // F = Jump
     // you can't jump while you're still in the air or immediately following a jump 
     P1jumped = true;
+    P1idle = false;
   }
   
   
@@ -81,31 +87,43 @@ void keyPressed() {
   if ((key == 'r' || key == 'R') && (P1heavy = false)) {
     // throwing a light attack. you can't do a light and a heavy at the same time
     P1light = true;
+    P1idle = false;
   }
   
   if ((key == 't' || key == 'T') && (P1light = false)) {
   // throwing a heavy attack. you can't do a light and a heavy at the same time
   P1heavy = true;
+  P1idle = false;
   }
   
-  if ((key == 'y' || key == 'Y') && (P1light = false && P1heavy = false && P1guard = false && P1specialCooldown = false)) {
+  if ((key == 'y' || key == 'Y') && (P1light == false && P1heavy == false && P1guarding == false && P1specialCooldown == false)) {
   // doing your special attack. you can't do a light OR heavy at the same time as your special, you can't be guarding, and you can't do the special while it's on cooldown.
   P1special = true;
   P1specialCooldown = true;
+  P1idle = false;
   }
   if (key == 'g' || key == 'G') {
     // guarding reduces damage and doesn't let you attack during
-    P1guarding == true;
+    P1guarding = true;
+    P1idle = false;
   }
-  
   
   if (key == '3') {
     // triggers the taunt sequence, which leaves you vulnerable. if you pull it off, though, you get a damage buff
-    P1taunting == true;
+    P1taunting = true;
+    P1idle = false;
   }
   
+}
   
-  
+  void keyReleased() {
+    // if keys are released then stop all inputs
+    P1idle = true;
+    P1left = false;
+    P1right = false;
+    P1crouching = false;
+    P1guarding = false;
+  }
   
 
 

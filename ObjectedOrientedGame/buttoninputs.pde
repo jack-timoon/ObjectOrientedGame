@@ -117,17 +117,100 @@ void keyPressed() {
     P1taunting = true;
     P1idle = false;
   }
+  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  
+  // doom inputs
+  
+  // movement
+  if (keyCode == 38) {
+    // if you're holding up, your direction = "up"
+    P2up = true;
+    p2idle = false;
+  }
+  if (keyCode == 37) {
+    // left 
+    P2direction = 1;
+    P2left = true;
+    p2idle = false;
+    P2right = false;
+  }
+  if (keyCode == 39) {
+    // right
+    P2direction = -1;
+    P2right = true;
+    p2idle = false;
+    P2left = false;
+  }
+  
+  if (keyCode == 40) {
+    // S = Crouching
+    p2idle = false;
+    P2crouching = true;
+    P2up = false;
+  }
+  
+  if ((keyCode == 222) && (P2inAir == false) && (P2jumped == false)) {
+    // ' = Jump
+    // you can't jump while you're still in the air or immediately following a jump 
+    P2jumped = true;
+    p2idle = false;
+  }
+  
+  
+  // attacks
+  
+  if ((key == '[' || key == '{') && (P2heavy = false)) {
+    // throwing a light attack. you can't do a light and a heavy at the same time
+    P2light = true;
+    p2idle = false;
+  }
+  
+  if ((key == 'p' || key == 'P') && (P2light = false)) {
+  // throwing a heavy attack. you can't do a light and a heavy at the same time
+  P1heavy = true;
+  P1idle = false;
+  }
+  
+  if ((key == 'o' || key == 'O') && (P2light == false && P2heavy == false && P2guarding == false && P2specialCooldown == false)) {
+  // doing your special attack. you can't do a light OR heavy at the same time as your special, you can't be guarding, and you can't do the special while it's on cooldown.
+  P2special = true;
+  P2specialCooldown = true;
+  p2idle = false;
+  }
+  if (key == ';') {
+    // guarding reduces damage and doesn't let you attack during
+    P2guarding = true;
+    p2idle = false;
+  }
+  
+  if (key == '4') {
+    // triggers the taunt sequence, which leaves you vulnerable. if you pull it off, though, you get a damage buff
+    P2taunting = true;
+    p2idle = false;
+  }
   
 }
   
   void keyReleased() {
     // if keys are released then stop all inputs
-    frameState = 0;
+    
+    // P1 inputs
+    if(key == 'w' || key == 'W' || key == 'a' || key == 'A' || key == 's' || key == 'S' || key == 'd' || key == 'D' || key == 'r' ||  key == 'R' || key == 'f' ||key == 'F' ||key == 't' ||key == 'T' ||key == 'y' ||key == 'Y' || key == 'g' ||key == 'G' ||key == '3') {
+    p1frameState = 0;
     P1idle = true;
     P1left = false;
     P1right = false;
     P1crouching = false;
     P1guarding = false;
+    } // P2 inputs
+    if(keyCode == 38 || keyCode == 39 || keyCode == 40 || keyCode == 37 || key == ';' || key == 'o' || key == 'O' || key == '4' || key == 'p' || key == 'P' || key == '[' || key == '{') 
+    P2frameState = 0;
+    p2idle = true;
+    P2left = false;
+    P2right = false;
+    P2crouching = false;
+    P2guarding = false;
+    
   }
   
 

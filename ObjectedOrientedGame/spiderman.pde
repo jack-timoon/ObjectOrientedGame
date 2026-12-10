@@ -3,7 +3,7 @@
 // r, t, f, g for action
 // 3 for taunt
 int p1frameDelay = 0;
-int frameState = 0;
+int p1frameState = 0;
      
 int SMidleframes = 8; // frames in p1's idle anim
 //int SMidleframeState = 0; // frame start
@@ -15,6 +15,7 @@ PImage[] SMidle = new PImage[SMidleframes];
 PImage[] SMwalk = new PImage[SMwalkframe];
 PImage[] SMgh = new PImage[SMGHframes];
 PImage[] SMlh = new PImage[SMLHframes];
+PImage p1crouch;
 
 // input actions
 boolean P1light; //  if you're doing a light attack or not
@@ -28,7 +29,7 @@ boolean P1tauntSuccess; // if the player taunted successfully, they gain a damag
 boolean P1idle = true; // is P1 receiving any input at all?
 
 // movement states
-int P1direction = 1; // sprite facing which 
+int P1direction = 1; // sprite facing which: if it's 1, you face left, if it's -1 you face right
 boolean P1inAir; // checking if you're in the air or not
 boolean P1right; // are you facing right? y/n
 boolean P1left; // are you facing left? y/n
@@ -54,6 +55,7 @@ class player1 {
 
   void update() {
     println("your direction is: " +P1direction);
+    println("your x velocity is: " +p1velocity.x);
     p1location.add(p1velocity);
   }
 
@@ -63,82 +65,81 @@ class player1 {
      
     if (P1idle == true){ // display spider-man's idle anim
    
-   
-    //println("the idle animation is at frame " + frameState);
+    //println("the idle animation is at frame " + p1frameState);
     pushMatrix();
     scale(P1direction,1);
     imageMode(CENTER);
-    image(SMidle[frameState], (p1location.x * P1direction), p1location.y, 200,200);
+    image(SMidle[p1frameState], (p1location.x * P1direction), p1location.y, 200,200);
     popMatrix();
     
     println("the idle animation frame delay is at " + (p1frameDelay));
     
     if(p1frameDelay > 4){
-      frameState = frameState + 1;
+      p1frameState = p1frameState + 1;
       p1frameDelay = 0;
     }
-    if(frameState >= 7) {
-      frameState = 0;
+    if(p1frameState >= 7) {
+      p1frameState = 0;
     }
     }
     
-    if (P1left == true && P1idle == false) { // walk left
-    println("the animation is at " + (frameState));
+    if (P1left == true && P1idle == false && P1crouching == false) { // walk left
+    println("the animation is at " + (p1frameState));
     imageMode(CENTER);
-    image(SMwalk[frameState], (p1location.x * P1direction), p1location.y, 200,200);
+    image(SMwalk[p1frameState], (p1location.x * P1direction), p1location.y, 200,200);
     
     if (p1frameDelay > 4){
-      frameState = frameState + 1;
+      p1frameState = p1frameState + 1;
       p1frameDelay = 0;
     }
-    if(frameState >= 11) {
-      frameState = 0;
+    if(p1frameState >= 11) {
+      p1frameState = 0;
     }
     
     }
-     if (P1right == true && P1idle == false) { // walk right
-    println("the animation is at " + (frameState));
+     if (P1right == true && P1idle == false && P1crouching == false) { // walk right
+    println("the animation is at " + (p1frameState));
     pushMatrix();
     scale(-1,1);
     imageMode(CENTER);
-    image(SMwalk[frameState], (p1location.x * P1direction), p1location.y, 200,200);
+    image(SMwalk[p1frameState], (p1location.x * P1direction), p1location.y, 200,200);
     popMatrix();
     
     if (p1frameDelay > 4){
-      frameState = frameState + 1;
+      p1frameState = p1frameState + 1;
       p1frameDelay = 0;
     }
-    if(frameState >= 11) {
-      frameState = 0;
+    if(p1frameState >= 11) {
+      p1frameState = 0;
     }
      }
+     
+     if (P1crouching == true) { // crouching
+      pushMatrix();
+    scale((P1direction),1);
+    imageMode(CENTER);
+    image(p1crouch, (p1location.x * P1direction), p1location.y, 200,200);
+    popMatrix();
       
+  }
   }
   
   void movement() {
-    //(p1velocity).limit(2);
-    ////println(p1velocity.y);
-    //if (keyPressed) {
-    //  if (key == 'w' || key == 'W') { 
-    //    // facing up
-    //    p1velocity.y = -2;  
-        
-    //} else if (key == 'a' || key == 'A') {
-    //    // moving left
-    //    p1velocity.x = -1;
-    //      }
-    //  else if (key =='d' || key == 'D') {
-    //    // going right
-    //    p1velocity.x = +1;  
-    //    }     
-    //} else { // stopping movement when no movement pressed
-    //  p1velocity.x = 0;
-    //  p1velocity.y = 0;
-    //  P1idle = true;
-    //  P1left = false;
-    //  P1right = false;
-      
-     //}
+   if(P1direction == 1 && P1left == true && P1crouching == false) {
+     p1velocity.x = -5;
+     
+     if(p1location.x <= 100 && P1left == true)
+     // left border
+     p1velocity.x = 0;
+     
+   } if(P1direction == -1 && P1right == true){
+     p1velocity.x = 5;
+     if(p1location.x >= 1200 && P1right == true)
+     // right border
+     p1velocity.x = 0;
+   } if(P1idle == true || P1crouching == true){
+     p1velocity.x = 0;
+  }
   }
   
 
@@ -153,28 +154,6 @@ class player1 {
 }
 }
 
-
-//  void movement() {
-//    (p1velocity).limit(2);
-//    println(p1velocity.y);
-//    if (keyPressed) {
-//      if (key == 'w' || key == 'W') { 
-//        // moving up
-//        p1velocity.y = -4;  
-//    } if (key == 'a' || key == 'A') {
-//        // moving left
-//        p1velocity.x = -1;
-//          }
-//      if (key =='d' || key == 'D') {
-//        // going right
-//        p1velocity.x = +1;  
-//        }     
-//    } else { // stopping movement when nothing pressed
-//      p1velocity.x = 0;
-//      p1velocity.y = 0;
-//     }
-//  }
-//}
 
 
 

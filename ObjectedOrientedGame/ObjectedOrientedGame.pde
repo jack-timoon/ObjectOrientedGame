@@ -22,6 +22,8 @@ void setup() {
     bg[i] = loadImage("frame_" + i + ".jpg");
   }
   
+  // P1 anims
+  
   for (int i = 0; i < SMidle.length; i++) { // loading spiderman idle anims
   SMidle[i] = loadImage("SMidle" +i+ ".png");
   }
@@ -29,6 +31,18 @@ void setup() {
   for (int i = 0; i < SMwalk.length; i++) { // loading spiderman walk anims
   SMwalk[i] = loadImage("spidermove" +i+ ".png");
   }
+  p1crouch = loadImage("spidercrouch.png"); // spiderman crouch
+  
+  // P2 anims
+  for (int i = 0; i < P2idle.length; i++) { // loading doom idle anims
+  P2idle[i] = loadImage("doomIdle" +i+ ".png");
+  }
+  for (int i = 0; i < P2walk.length; i++) { // loading doom idle anims
+  P2walk[i] = loadImage("doomWalk" +i+ ".png");
+  }
+  
+  P2crouch = loadImage("doomCrouch.png"); // dr doom crouch
+  
   
 Player1 = new player1();
 Player2 = new player2();
@@ -58,12 +72,11 @@ void draw() {
    
    Player1.update();
    Player1.display();
-   
    Player1.movement();
   Player1.gravity();
    
    Player2.update();
    Player2.display();
    Player2.movement();
-   
+   Player2.gravity();
 }

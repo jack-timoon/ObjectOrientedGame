@@ -4,13 +4,14 @@
 // made using script libraries provided by the processing foundation (sound)
 
 
-int floor = 941;
+int floor = 921;
 float pldistance;
 int hpvalue;
 //int P1SCORE;
 //int P2SCORE;
 boolean gameOver = true;
 
+healthBarDisplay HealthBars;
 player1 Player1;
 player2 Player2;
 
@@ -22,6 +23,7 @@ void setup() {
     bg[i] = loadImage("frame_" + i + ".jpg");
   }
   
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // P1 anims
   
   for (int i = 0; i < SMidle.length; i++) { // loading spiderman idle anims
@@ -33,7 +35,9 @@ void setup() {
   }
   p1crouch = loadImage("spidercrouch.png"); // spiderman crouch
   
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // P2 anims
+  
   for (int i = 0; i < P2idle.length; i++) { // loading doom idle anims
   P2idle[i] = loadImage("doomIdle" +i+ ".png");
   }
@@ -41,16 +45,37 @@ void setup() {
   P2walk[i] = loadImage("doomWalk" +i+ ".png");
   }
   
-  P2crouch = loadImage("doomCrouch.png"); // dr doom crouch
+  P2crouch = loadImage("doomCrouch.png"); // doom crouch
   
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // round stuff
   
+  healthBorder = loadImage("healthborder.png");
+  healthBarFill = loadImage("healthBarFill.png");
+  healthEmpty = loadImage("healthEmpty.png");
+
 Player1 = new player1();
 Player2 = new player2();
+HealthBars = new healthBarDisplay();
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Background Music //
+/////////////////////
+//
+
 bgm = new SoundFile(this, "Needle.mp3.mp3");
 bgm.play();
 bgm.loop();
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Player 1 SFX (Spider-Man) //
+//////////////////////////////
+//
 
+//////////////////////////////
+// Player 2 SFX (Dr. Doom) //
+////////////////////////////
+//
 
 }
 
@@ -67,13 +92,13 @@ void draw() {
   println("P1right is" + P1right); 
    bgRenderCycle();
 
-  
-   
+   HealthBars.displayBorder();
+   HealthBars.displayHealthBar();
    
    Player1.update();
    Player1.display();
    Player1.movement();
-  Player1.gravity();
+   Player1.gravity();
    
    Player2.update();
    Player2.display();

@@ -42,14 +42,16 @@ boolean P2hurt; // is the player getting hit? if true, and not guarding, lose he
 boolean P2hitting; // is the player beating someone's ass right now? y/n
 boolean P2knocked; // did the player just get slumped? y/n
 boolean P2winstate; // is the player the winner? y/n
-
+boolean P2touching; // are they colliding right now
 
 
 class player2 {
   PVector P2location;
   PVector P2velocity;
+  PVector P2acceleration;
+  
   player2() {
-    P2location = new PVector(600, 600);
+    P2location = new PVector(900, 900);
     P2velocity = new PVector(0, 0);
   }
 
@@ -57,6 +59,14 @@ class player2 {
     println("P2 direction is: " +P2direction);
     println("P2 x velocity is: " +P2velocity.x);
     P2location.add(P2velocity);
+    
+        if (P2location.y < floor) { // if you're not on the ground, you're in the air
+      P2inAir = true;
+    }
+    if (P2location.y == floor) {
+      P1inAir = false;
+    }
+    
   }
 
   void display() {
@@ -65,14 +75,14 @@ class player2 {
      
     if (p2idle == true){ // display doom's idle anim
    
-    println("the idle animation is at frame " + P2frameState);
+    //println("the idle animation is at frame " + P2frameState);
     pushMatrix();
     scale(P2direction,1);
     imageMode(CENTER);
-    image(P2idle[P2frameState], (P2location.x * P2direction), P2location.y, 200,220);
+    image(P2idle[P2frameState], (P2location.x * P2direction), P2location.y, 200,200);
     popMatrix();
     
-    println("the P2 idle animation frame delay is at " + (P2frameDelay));
+    //println("the P2 idle animation frame delay is at " + (P2frameDelay));
     
     if(P2frameDelay > 4){
       P2frameState = P2frameState + 1;
@@ -84,9 +94,9 @@ class player2 {
     }
     
     if (P2left == true && p2idle == false && P2crouching == false) { // walk left
-    println("the P2 animation is at " + (P2frameState));
+    //println("the P2 animation is at " + (P2frameState));
     imageMode(CENTER);
-    image(P2walk[P2frameState], (P2location.x * P2direction), P2location.y, 200,220);
+    image(P2walk[P2frameState], (P2location.x * P2direction), P2location.y, 200,200);
     
     if (P2frameDelay > 4){
       P2frameState = P2frameState + 1;
@@ -98,11 +108,11 @@ class player2 {
     
     }
      if (P2right == true && p2idle == false && P2crouching == false) { // walk right
-    println("the P2 animation is at " + (P2frameState));
+    //println("the P2 animation is at " + (P2frameState));
     pushMatrix();
     scale(-1,1);
     imageMode(CENTER);
-    image(P2walk[P2frameState], (P2location.x * P2direction), P2location.y, 200,220);
+    image(P2walk[P2frameState], (P2location.x * P2direction), P2location.y, 200,200);
     popMatrix();
     
     if (P2frameDelay > 4){

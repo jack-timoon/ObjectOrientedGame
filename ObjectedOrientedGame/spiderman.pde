@@ -29,7 +29,7 @@ boolean P1tauntSuccess; // if the player taunted successfully, they gain a damag
 boolean P1idle = true; // is P1 receiving any input at all?
 
 // movement states
-int P1direction = 1; // sprite facing which: if it's 1, you face left, if it's -1 you face right
+int P1direction = -1; // sprite facing which: if it's 1, you face left, if it's -1 you face right
 boolean P1inAir; // checking if you're in the air or not
 boolean P1right; // are you facing right? y/n
 boolean P1left; // are you facing left? y/n
@@ -42,21 +42,38 @@ boolean P1hurt; // is the player getting hit? if true, and not guarding, lose he
 boolean P1hitting; // is the player beating someone's ass right now? y/n
 boolean P1knocked; // did the player just get slumped? y/n
 boolean P1winstate; // is the player the winner? y/n
-
+boolean P1touching; // are they colliding right now
 
 
 class player1 {
   PVector p1location;
   PVector p1velocity;
+  PVector p1acceleration;
+  
   player1() {
-    p1location = new PVector(400, 600);
+    p1location = new PVector(400, 900);
     p1velocity = new PVector(0, 0);
+    p1acceleration = new PVector(0,0);
+    
   }
 
   void update() {
     println("your direction is: " +P1direction);
     println("your x velocity is: " +p1velocity.x);
+    println("your y velocity is: " +p1velocity.y);
+    println("your acceleration is: " +p1acceleration);
+    constrain(p1acceleration.y, -12, 12);
+    p1velocity.add(p1acceleration);
     p1location.add(p1velocity);
+    
+    if (p1location.y < floor) { // if you're not on the ground, you're in the air
+      P1inAir = true;
+    }
+    if (p1location.y == floor) {
+      P1inAir = false;
+      P1jumped = false;
+    }
+    
   }
 
   void display() {
@@ -72,7 +89,7 @@ class player1 {
     image(SMidle[p1frameState], (p1location.x * P1direction), p1location.y, 200,200);
     popMatrix();
     
-    println("the idle animation frame delay is at " + (p1frameDelay));
+    //println("the idle animation frame delay is at " + (p1frameDelay));
     
     if(p1frameDelay > 4){
       p1frameState = p1frameState + 1;
@@ -84,7 +101,7 @@ class player1 {
     }
     
     if (P1left == true && P1idle == false && P1crouching == false) { // walk left
-    println("the animation is at " + (p1frameState));
+    //println("the animation is at " + (p1frameState));
     imageMode(CENTER);
     image(SMwalk[p1frameState], (p1location.x * P1direction), p1location.y, 200,200);
     
@@ -92,7 +109,8 @@ class player1 {
       p1frameState = p1frameState + 1;
       p1frameDelay = 0;
     }
-    if(p1frameState >= 11) {
+    
+    if (p1frameState >= 11) {
       p1frameState = 0;
     }
     
@@ -114,7 +132,7 @@ class player1 {
     }
      }
      
-     if (P1crouching == true) { // crouching
+     if (P1crouching == true && P1inAir == false) { // crouching
       pushMatrix();
     scale((P1direction),1);
     imageMode(CENTER);
@@ -139,21 +157,31 @@ class player1 {
      p1velocity.x = 0;
    } if(P1idle == true || P1crouching == true){
      p1velocity.x = 0;
+  } if ((key == 'f' || key == 'F') && (P1jumped == false || P1inAir == false)){
+    p1acceleration.y = -3;
   }
   }
-  
 
      void gravity() {
   constrain(p1location.y, 0, floor);
   if (p1location.y < floor){
-    p1velocity.y = p1velocity.y + 0.5;
+    p1velocity.y = p1velocity.y + 1;
+    if (p1acceleration.y != 0){
+    p1acceleration.y = p1acceleration.y + 1;
+    if (p1acceleration.y >= 0) {
+      p1acceleration.y = p1acceleration.y - 1;
+    }
+    }
+    
   }
   if (p1location.y > floor) {
     p1location.y = floor;
-  }
+  } 
+  if (p1location.y < 800) {
+    p1acceleration.y = 0;
 }
 }
-
+}
 
 
 

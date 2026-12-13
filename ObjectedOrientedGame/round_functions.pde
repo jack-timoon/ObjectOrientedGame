@@ -18,6 +18,13 @@ int P2hp; // how much hp player 2 has
 
 class winScreen {
   // produced when you win/lose
+  void update(){
+  if (gameOver == true) {
+  
+    
+  
+  }
+}
 }
 
 class healthBarDisplay { 
@@ -26,7 +33,9 @@ class healthBarDisplay {
   int healthbar2;
   
  void update() {
-   
+   // hp bar scale reduced based on health state
+   // if gameover is true, stop display
+
  }
  
  void displayBorder() {

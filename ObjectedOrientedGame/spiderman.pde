@@ -4,7 +4,6 @@
 // 3 for taunt
 int p1frameDelay = 0;
 int p1frameState = 0;
-     
 int SMidleframes = 8; // frames in p1's idle anim
 //int SMidleframeState = 0; // frame start
 int SMGHframes = 3; // frames in p1's ground heavy 
@@ -75,6 +74,16 @@ class player1 {
     }
     
   }
+  
+  void hitbox() {
+    rectMode(CENTER);
+    if(P1idle == true) {
+    rect(p1location.x,p1location.y, 180, 185);
+    }
+  //  if (P1);
+    
+  }
+  
 
   void display() {
     ellipse(p1location.x, p1location.y, 16, 16);
@@ -152,9 +161,11 @@ class player1 {
      
    } if(P1direction == -1 && P1right == true){
      p1velocity.x = 5;
+     
      if(p1location.x >= 1200 && P1right == true)
      // right border
      p1velocity.x = 0;
+     
    } if(P1idle == true || P1crouching == true){
      p1velocity.x = 0;
   } if ((key == 'f' || key == 'F') && (P1jumped == false || P1inAir == false)){

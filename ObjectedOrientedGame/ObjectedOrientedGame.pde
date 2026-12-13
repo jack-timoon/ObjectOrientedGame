@@ -5,11 +5,7 @@
 
 
 int floor = 921;
-float pldistance;
-int hpvalue;
-//int P1SCORE;
-//int P2SCORE;
-boolean gameOver = true;
+boolean gameOver = false;
 
 healthBarDisplay HealthBars;
 player1 Player1;
@@ -96,6 +92,7 @@ void draw() {
    HealthBars.displayHealthBar();
    
    Player1.update();
+   Player1.hitbox();
    Player1.display();
    Player1.movement();
    Player1.gravity();
